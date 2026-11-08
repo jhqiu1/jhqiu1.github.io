@@ -1,0 +1,247 @@
+% !TEX program = xelatex
+% Junhao Qiu — Academic CV (2 pages)
+% Build:  xelatex -output-directory=../files Junhao_Qiu_CV.tex   (run twice)
+%         (the PDF is published from /files; keep cv/ to the source only)
+% All content lives in this single file; no external template needed.
+
+\documentclass[9.5pt,a4paper]{article}
+
+\usepackage[a4paper,top=1.25cm,bottom=1.1cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{muted}{HTML}{4A4A4A}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{leftmargin=1.2em,labelsep=0.45em,itemsep=0.5pt,topsep=0.6pt,parsep=0pt,label=\textbullet}
+
+\titleformat{\section}
+  {\normalfont\bfseries\scshape\fontsize{10.2}{12}\selectfont\color{accent}}
+  {}{0em}{}[\nopagebreak\vspace{-0.62em}{\color{accent}\rule{\textwidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+
+% ---- helpers -----------------------------------------------------------
+\newcommand{\cventry}[3]{%
+  \par\vspace{2pt}%
+  \noindent{\bfseries #1}\hfill{\small\color{muted}#3}\par\nopagebreak
+  \noindent{\itshape\small #2}\par\nopagebreak
+  \vspace{0.5pt}}
+
+\newcommand{\projentry}[3]{%
+  \par\vspace{4pt}%
+  \noindent{\bfseries #1}\hfill{\small\color{muted}#3}\par\nopagebreak
+  \noindent{\itshape\small #2}\par\nopagebreak
+  \vspace{-2.5pt}}
+
+\newcommand{\pubitem}[2]{%
+  \par\vspace{1.2pt}\noindent\hangindent=1.45em\hangafter=1
+  {\small[\textsf{#1}]\,}#2\par}
+
+\newcommand{\me}[1]{{\bfseries #1}}
+\newcommand{\corr}{\textsuperscript{*}}
+\newcommand{\metrics}[1]{{\footnotesize\color{muted}(#1)}}
+
+% -----------------------------------------------------------------------
+\begin{document}
+
+{\centering
+{\fontsize{23}{25}\selectfont\scshape\bfseries\color{accent} Junhao Qiu}\\[2pt]
+{\small Ph.D. Student in Computer Science \,\textperiodcentered\, City University of Hong Kong}\\[2.5pt]
+{\footnotesize\color{muted}
+\href{mailto:junhaoqiu2-c@my.cityu.edu.hk}{junhaoqiu2-c@my.cityu.edu.hk} \,\textperiodcentered{}
+\href{https://jhqiu1.github.io}{jhqiu1.github.io} \,\textperiodcentered{}
+\href{https://scholar.google.com/citations?user=P6z76UIAAAAJ}{Google Scholar} \,\textperiodcentered{}
+\href{https://github.com/jhqiu1}{GitHub} \,\textperiodcentered{}
+\href{https://orcid.org/0000-0002-4401-9841}{ORCID}}
+\par}
+\vspace{2.5pt}
+{\color{accent}\rule{\textwidth}{0.8pt}}
+
+% -----------------------------------------------------------------------
+\section*{Research Interests}
+LLM-driven automated heuristic design \,\textperiodcentered\, multi-objective evolutionary optimization
+\,\textperiodcentered\, neural combinatorial optimization \,\textperiodcentered\, production scheduling
+in intelligent manufacturing.
+
+% -----------------------------------------------------------------------
+\section*{Education}
+
+\cventry{Ph.D. in Computer Science}{City University of Hong Kong \,\textperiodcentered\, OPTIMA Group
+\,\textperiodcentered\, Supervisor: Prof.\ Qingfu Zhang}{Jan 2026 -- Present}
+
+\cventry{M.S. in Industrial Engineering}{Guangdong University of Technology
+\,\textperiodcentered\, Supervisor: Prof.\ Jianjun Liu \,\textperiodcentered\, Recommended for exemption
+from examination}{Sep 2022 -- Jul 2025}
+% TODO(jh): add GPA / class rank if strong and verifiable.
+
+\cventry{B.S. in Industrial Engineering}{Guangdong University of Technology}{Sep 2018 -- Jul 2022}
+
+% -----------------------------------------------------------------------
+\section*{Research Experience}
+
+\projentry{EvoDR: Evolving Dispatching Rules via Large Language Models}{First author
+\,\textperiodcentered\, IEEE Transactions on Evolutionary Computation (2026)}{2025 -- 2026}
+\begin{itemize}
+  \item Modeled multi-stage assembly supply decisions as priority ranking of directed edges on a
+        heterogeneous graph, so that a single rule serves processing, assembly and delivery under dual
+        kitting constraints.
+  \item Designed a dual-expert co-evolution scheme: one LLM generates executable dispatching rules, a
+        second performs scheduling analysis. Semantic feedback enters the generation prompt only, leaving
+        fitness and selection purely objective.
+  \item Outperformed genetic programming and four LLM-based heuristic-design baselines on 20 industrial instances
+        at an equal 200-sample budget (average tardiness 5788.11 vs.\ 6008.46 for the best baseline; ARI
+        16.81\% overall, 18.63\% on test; Wilcoxon $p \le 0.0025$).
+  \item Held the lowest tardiness in 19 of 24 operating scenarios (480 instances, 35.62\% average
+        improvement) at a one-time design cost of \$0.19; the evolved rule then dispatches in
+        sub-milliseconds with no LLM call.
+\end{itemize}
+
+\projentry{E2OC: Co-evolving Interdependent Operators for Multi-Objective Optimization}{First author
+\,\textperiodcentered\, ICML 2026 \,\textperiodcentered\, with CATL}{2025 -- 2026}
+\begin{itemize}
+  \item Addressed a limitation of current LLM-based heuristic design: operators are optimized one at a time, so
+        the coupling that governs multi-objective evolutionary algorithm (MOEA) performance is never
+        modeled. Formulated multi-operator design as a Markov decision process and searched design
+        intents with Monte Carlo tree search, evaluating each operator inside the full operator set.
+  \item Improved hypervolume by 10--22\% over expert-designed operators on bi- and tri-objective flexible
+        job shop and traveling salesman benchmarks, and outperformed every compared heuristic-design
+        method at an identical evaluation budget.
+  \item Operators designed on 100-node instances transferred to 150 and 200 nodes (+30.93\% and +22.06\%
+        hypervolume), and successive design rounds kept improving instead of saturating.
+\end{itemize}
+
+\projentry{Multi-Level Action Coupling Reinforcement Learning for Online Assembly Scheduling}{First
+author \,\textperiodcentered\, Journal of Manufacturing Systems 76 (2024) 351--370}{2022 -- 2024}
+\begin{itemize}
+  \item Addressed online two-stage flexible assembly flow shop scheduling, where processing and assembly
+        decisions are made asynchronously as orders arrive, and proposed a multi-level action coupling
+        scheme that learns interacting scheduling decisions jointly rather than as separate action spaces.
+  % TODO(jh): add the headline result (improvement over dispatching-rule baselines or a solver).
+\end{itemize}
+
+\projentry{Predictive--Reactive Lot-Sizing and Scheduling for Parallel Batch Processors}{First author
+\,\textperiodcentered\, Computers \& Industrial Engineering (2024)}{2022 -- 2024}
+\begin{itemize}
+  \item Studied lot-sizing and scheduling on parallel batch processors with sequence-dependent setup
+        times, and developed a predictive--reactive method that builds a baseline schedule and repairs it
+        on disruptions, keeping the batching and sequencing layers consistent.
+  % TODO(jh): add the headline result (instance source, improvement, or runtime).
+\end{itemize}
+
+
+% -----------------------------------------------------------------------
+\section*{Industry Collaboration}
+{\small\color{muted}Research projects with more than ten industrial partners, selected:}
+\begin{itemize}
+  \item \textbf{Huawei} --- LLM-driven automated algorithm design (LLM4AD, LLM4AD\_Next), inference
+        acceleration for the Pangu model, and chip operator optimization.
+  \item \textbf{CATL} --- co-design of interdependent multi-objective search operators (E2OC, ICML 2026).
+  \item \textbf{Midea} --- hybrid machining--assembly scheduling in flexible assembly flow shops.
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\clearpage
+\section*{Publications}
+{\small\color{muted}Bold: \me{Junhao Qiu}; \corr{} corresponding author. Items 1--5 first author,
+6--7 corresponding author, 8--11 co-author. Metrics are impact factor, JCR quartile and CAS zone
+(JCR 2025).}
+\pubitem{1}{\me{J.~Qiu}, H.~Zhuang, F.~Liu, J.~Liu, Q.~Zhang\corr.
+  EvoDR: Evolving dispatching rules via large language model for dynamic flexible assembly flow shop
+  scheduling. \emph{IEEE Transactions on Evolutionary Computation}, 2026. \metrics{IF 15.9, Q1, CAS 1 Top}}
+\pubitem{2}{\me{J.~Qiu}, X.~Chen, L.~Ge, L.~Lin\corr, Z.~Lu, Q.~Zhang\corr.
+  Evolving interdependent operators with large language models for multi-objective combinatorial
+  optimization. \emph{International Conference on Machine Learning (ICML)}, 2026. \metrics{CCF\mbox{-}A}}
+\pubitem{3}{\me{J.~Qiu}, J.~Liu\corr, Z.~Li, X.~Lai.
+  A multi-level action coupling reinforcement learning approach for online two-stage flexible assembly
+  flowshop scheduling. \emph{Journal of Manufacturing Systems}, 2024, 76: 351--370.
+  \metrics{IF 14.9, Q1, CAS 1 Top}}
+\pubitem{4}{\me{J.~Qiu}, J.~Liu\corr, C.~Peng, Q.~Chen.
+  A novel predictive--reactive scheduling method for parallel batch processor lot-sizing and scheduling
+  with sequence-dependent setup time. \emph{Computers \& Industrial Engineering}, 2024.
+  \metrics{IF 7.3, Q1, CAS 2}}
+\pubitem{5}{\me{J.~Qiu}, S.~Lai, G.~Huang\corr, W.~Zhang, J.~Mai, C.-M.~Pun, W.-K.~Ling.
+  TriView-ParNet: Parallel network for hybrid recognition of touching printed and handwritten strings
+  based on feature fusion and three-view co-training. \emph{Applied Intelligence}, 2022.
+  \metrics{IF 3.5, Q2, CAS 3}}
+
+\pubitem{6}{J.~Liu, \me{J.~Qiu}\corr, C.~Mo, X.~Lai, Q.~Chen, N.~Mao.
+  Rolling scheduling of distributed multi-site final-assembly projects under integrated customization
+  requirements. \emph{Journal of Mechanical Engineering} (in Chinese, EI), 2025, 61(6): 316--330.}
+\pubitem{7}{J.~Liu, \me{J.~Qiu}\corr, Z.~Zhang.
+  Human--computer interaction scheduling and case studies in complex manufacturing system.
+  \emph{Journal of Mechanical Engineering} (in Chinese, EI), 2025, 61(15): 351--371.}
+
+\pubitem{8}{R.~Liao, J.~Liu\corr, \me{J.~Qiu}, C.~Peng.
+  Collaborative optimisation framework for multi-stage flexible assembly shop scheduling with mixed
+  production pattern. \emph{International Journal of Production Research}, 2025.
+  \metrics{IF 8.7, Q1, CAS 2}}
+\pubitem{9}{T.~Liu, J.~Liu\corr, \me{J.~Qiu}, C.~Lai, Z.~Zhang.
+  Recent advances in assembly flow shop scheduling and its extensions to distributed manufacturing and
+  integrated supply chain. \emph{Computers \& Industrial Engineering}, 2025, 111711.
+  \metrics{IF 7.3, Q1, CAS 2}}
+\pubitem{10}{G.~Zhao, \me{J.~Qiu}, Y.~Peng\corr, X.~Zhang.
+  Development of RGB-D simultaneous localization and mapping in dynamic environments based on motion
+  removal and dense map reconstruction. \emph{Journal of Applied Remote Sensing}, 2022, 16(4): 044526.
+  \metrics{IF 1.8, CAS 4}}
+\pubitem{11}{Z.~Chen, G.~Huang\corr, Y.~Wang, \me{J.~Qiu}, F.~Yang, Z.~Yu, C.-M.~Pun.
+  Bi-deformation-UNet: Recombination of differential channels for printed surface defect detection.
+  \emph{The Visual Computer}, 2022. \metrics{IF 3.4, Q2, CAS 3}}
+
+% -----------------------------------------------------------------------
+\section*{Patents \& Software Copyrights}
+{\small\color{muted}\textbf{10} Chinese invention patents filed or granted, and \textbf{more than 10}
+software copyrights; representative entries below.}
+\begin{itemize}
+  \item \me{J.~Qiu}, J.~Liu, et al. A label classification based matching algorithm for campus faculty and
+        student project matching. \emph{Chinese Patent} 202110520953.0, 2023. \me{J.~Qiu}, Z.~Chen, et al.
+        A ceramic blockchain tracking method combined with graph convolution. \emph{Chinese Patent}
+        202110397225.5, 2023.
+  \item \emph{Software copyrights}, first author: Intelligent bidding for scientific research, customized
+        equipment aftermarket repairers, automatic character segmentation and annotation in natural scenes,
+        2021.
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\section*{Honors \& Awards}
+\begin{itemize}
+  \item National Scholarship for Graduate Students, 2023 and 2024; named among the 100 graduate recipients
+        in the list published by \emph{People's Daily}, 2025, as the only representative from Guangdong
+        provincial universities.
+  \item First Prize, 8th Industrial Engineering Innovation Competition of Guangdong Province and the
+        Greater Bay Area (with CATL), 2026; First Prize, the same competition, 2023; Second Prize
+        (national), ``Huawei Cup'' Graduate Student Mathematical Modeling Competition, 2023.
+  \item Outstanding Graduate of Guangdong University of Technology and Top-10 Outstanding Graduate of the
+        College, 2022 and 2025; Outstanding Industrial Engineering Student of Guangdong Province, 2022.
+  \item Outstanding Paper Award, Chinese Scholars International Annual Conference on Industrial
+        Engineering, 2023; Outstanding Poster Nomination, Human-Centered Intelligence Academic
+        Conference, 2024.
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\section*{Academic Service}
+Member of the IEEE Computational Intelligence Society Task Force on Generative AI for Evolutionary
+Computation (GenAI4EC).
+
+Reviewer for \emph{ICML}, \emph{ICLR}, \emph{NIPS}, \emph{AAAI}, \emph{IJCAI};
+\emph{IEEE Transactions on Automation Science and Engineering};
+\emph{IEEE Transactions on Systems, Man, and Cybernetics: Systems};
+\emph{IEEE Transactions on Emerging Topics in Computational Intelligence};
+\emph{International Journal of Production Research}; \emph{The Journal of Supercomputing}.
+
+% -----------------------------------------------------------------------
+\section*{Skills}
+\textbf{Programming} --- Python (primary), PyTorch, Git, LaTeX.
+\textbf{Optimization} --- NSGA-II/III, MOEA/D, metaheuristics, dispatching-rule design.
+\textbf{Languages} --- Mandarin (native), English (professional working proficiency).
+% TODO(jh): confirm whether to list Gurobi/CPLEX, C++, MATLAB, Docker; confirm Cantonese level.
+
+\end{document}

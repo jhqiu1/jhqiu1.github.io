@@ -9,6 +9,8 @@ redirect_from:
 
 {% include base_path %}
 
+[Download this CV as PDF]({{ base_path }}/files/Junhao_Qiu_CV.pdf) &nbsp;&middot;&nbsp; last updated November 2026
+
 Education
 ======
 * Ph.D. in Computer Science, City University of Hong Kong, 2026 - present
@@ -55,6 +57,7 @@ Teaching
 
 Service and Leadership
 ======
+* Member of the IEEE Computational Intelligence Society Task Force on Generative AI for Evolutionary Computation (GenAI4EC)
 * Reviewer: ICML, ICLR, NIPS, AAAI, IJCAI, IEEE Transactions on Automation Science and Engineering, IEEE Transactions on Systems, Man, and Cybernetics: Systems, IEEE Transactions on Emerging Topics in Computational Intelligence, International Journal of Production Research, The Journal of Supercomputing
 * National Scholarship 2023, 2024
 * Outstanding Graduate of Guangdong University of Technology, 2022 & 2025
