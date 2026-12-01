@@ -126,5 +126,6 @@ Accumulated 16 scholarships
 - Chinese Scholars International Annual Conference on Industrial Engineering (CSIE 2023), 2023.08, HKUST, Outstanding Paper Award.
 
 # :handshake: Academic Service
+- *Member of the IEEE Computational Intelligence Society Task Force on Generative AI for Evolutionary Computation (GenAI4EC).*
 - *Top Reviewer of NIPS 2026.*
 - Reviewers for *ICML*, *ICLR*, *NIPS*, *AAAI*, *IJCAI*, *IEEE Transactions on Automation Science and Engineering*, *IEEE Transactions on Systems, Man, and Cybernetics: Systems*, *IEEE Transactions on Emerging Topics in Computational Intelligence*, *International Journal of Production Research*, *The Journal of Supercomputing*, *Robotics and Computer-Integrated Manufacturing*, *Advanced Science*, and so on.
